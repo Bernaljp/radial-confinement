@@ -273,23 +273,10 @@ def generate_data(system: System, cfg: dict, seed: int = 0) -> dict:
 
     # distant-start references with RK4 substeps where one step per sample is too coarse at the outer starts:
     # Hopf and double well (radial rates near -3 r^2, beyond RK4's stability limit), Van der Pol
-    # (about 1%; 3 of 250 references blew up) and Lorenz (step error amplified by chaos); the cache name says so
+    # (about 1%; 3 of 250 references blew up) and Lorenz (step error amplified by chaos).
+    # The data are regenerated on every call (a few seconds), as for every run of the paper; there is no cache,
+    # so a change to a system's field or meta always takes effect.
     sub_ex = int(meta.get("ref_substeps_extrap", 1))
-    key = (f"data_{system.name.replace(':', '_')}_seed{seed}"
-           f"_{n_train}_{n_val}_{n_interp}_{n_extrap}" + (f"_exsub{sub_ex}" if sub_ex > 1 else "") + ".npz")
-    path = os.path.join(_cache_dir(), key)
-    if os.path.exists(path):
-        try:
-            z = np.load(path)
-            return {
-                "name": system.name, "n": system.n, "dt": dt, "t_train": z["t_train"],
-                "train": {"x0": z["tr_x0"], "X": z["tr_X"]},
-                "val": {"x0": z["va_x0"], "X": z["va_X"]},
-                "interp_test": {"x0": z["in_x0"], "X": z["in_X"]},
-                "extrap_test": {"x0": z["ex_x0"], "X": z["ex_X"]},
-            }
-        except Exception:
-            pass
 
     X0_tr = system.sample_ic("interp", n_train, rng)
     X0_va = system.sample_ic("interp", n_val, rng)
@@ -299,13 +286,6 @@ def generate_data(system: System, cfg: dict, seed: int = 0) -> dict:
     va_X = integrate_truth(system, X0_va, t_train)
     in_X = integrate_truth(system, X0_in, t_train)
     ex_X = integrate_truth(system, X0_ex, t_train, substeps=sub_ex)
-    try:
-        tmp = path + f".{os.getpid()}.tmp"
-        np.savez(tmp, t_train=t_train, tr_x0=X0_tr, tr_X=tr_X, va_x0=X0_va, va_X=va_X,
-                 in_x0=X0_in, in_X=in_X, ex_x0=X0_ex, ex_X=ex_X)
-        os.replace(tmp, path)
-    except Exception:
-        pass
     return {
         "name": system.name, "n": system.n, "dt": dt, "t_train": t_train,
         "train": {"x0": X0_tr, "X": tr_X},

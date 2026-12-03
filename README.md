@@ -13,7 +13,7 @@ tests/               pytest suite
 configs/             one YAML file per campaign of the paper (factorial, sweeps, capacity, ablation6)
 scripts/             run_one.py (one training run), run_grid.py (a whole campaign, one process per run)
 reproducibility/     verify_run.py, export_records.py, and the figure and table scripts (see below)
-data/summary/        one CSV per campaign: every run's configuration and scalar metrics
+notebooks/           a worked example: the factorial results for one system, and nbex on a new system
 ```
 
 ## Installation
@@ -76,12 +76,13 @@ stopped.
 ## Per-run records and exact reproduction
 
 The records of all 3,640 runs (`metrics.json` and `rollouts.npz` per run, 2.7 GB) are deposited at
-ZENODO_DOI_PLACEHOLDER. Unpack them into `data/records/` (one folder per campaign). The CSV files in
-`data/summary/` hold the same scalar metrics without the rollouts.
+ZENODO_DOI_PLACEHOLDER. Unpack them anywhere and point the environment variable `NBEX_RECORDS` to the folder
+that holds `factorial/`, `sweeps/`, `capacity/` and `ablation6/` (one subfolder per run).
 
 Training is deterministic. Any single run can be retrained and compared with its record:
 
 ```bash
+export NBEX_RECORDS=/path/to/records
 .venv/bin/python reproducibility/verify_run.py factorial S3__rdf__ss_cleanT__h64__seed0
 ```
 

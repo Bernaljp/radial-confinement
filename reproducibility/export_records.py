@@ -7,9 +7,9 @@ RESULTS_DIR holds one folder per campaign (factorial, sweeps, capacity, ablation
 each with one folder per run (metrics.json, rollouts.npz), as written by scripts/run_grid.py.
 
 --tables  writes one CSV per campaign, one row per run: the run's identity, its configuration and every scalar metric
-          (list-valued metrics are split into _0, _1, ...). These tables are small and are kept in the repository; every
-          number in the paper's figures and tables is computed from them or from the rollouts.
---deposit writes DIR/records/<campaign>/<run>/ with the run's two files, one tar archive per campaign and SHA256SUMS,
+          (list-valued metrics are split into _0, _1, ...).
+--deposit writes DIR/records/<campaign>/<run>/ with the run's two files (DIR/records is what NBEX_RECORDS points to),
+          one tar archive per campaign and SHA256SUMS,
           ready to upload. With --rd-where-alias OLD, a penalty placement rd_where named OLD (an earlier name of
           "frozen") is written as "frozen" in the tables and the deposited metrics.json. Nothing else is changed:
           rollouts.npz is copied byte for byte.
@@ -74,7 +74,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("results")
     ap.add_argument("--prefix", default="", help="campaign folder prefix, e.g. runs_v14_")
-    ap.add_argument("--tables", default=None)
+    ap.add_argument("--tables", default=None, help="folder for the CSV tables")
     ap.add_argument("--deposit", default=None)
     ap.add_argument("--rd-where-alias", default=None, help="earlier name of rd_where=frozen in the records")
     args = ap.parse_args()
