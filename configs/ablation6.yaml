@@ -1,0 +1,93 @@
+# Six-system ablation of the theorem-derived penalty terms (Methods, "Additional experiments"): 420 runs.
+# Full six-term penalty (sabl_all) and each leave-one-out variant, widths 64 and 256, multi-step training
+# without derivative supervision. Run with:  python scripts/run_grid.py --config configs/ablation6.yaml --only netsize
+device: auto
+data:
+  n_train: 200
+  n_val: 50
+  n_interp: 50
+  n_extrap: 50
+train:
+  max_steps: 1500
+  batch_size: 64
+  lr: 0.001
+  lambda_max: 1.0
+  warmup_frac: 0.3
+  penalty_batch: 256
+  grad_clip: 1.0
+  nan_patience: 20
+  window: 15
+  rng_streams: separate
+teacher_mode: none
+models:
+  sabl_all:
+    hidden: 64
+    depth: 2
+    activation: tanh
+  sabl_no_inward:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    w_inward: 0.0
+  sabl_no_growth:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    w_growth: 0.0
+  sabl_no_convex:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    w_convex: 0.0
+  sabl_no_rotational:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    w_rotational: 0.0
+  sabl_no_damping:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    w_damping: 0.0
+  sabl_no_forcing:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    w_forcing: 0.0
+grid:
+  systems:
+  - S3
+  models:
+  - sabl_all
+  seeds:
+  - 0
+extras:
+  netsize:
+    systems:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S7
+    models:
+    - sabl_all
+    - sabl_no_inward
+    - sabl_no_growth
+    - sabl_no_convex
+    - sabl_no_rotational
+    - sabl_no_damping
+    - sabl_no_forcing
+    hiddens:
+    - 64
+    - 256
+    seeds:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+system_overrides:
+  S7:
+    train:
+      max_steps: 2000

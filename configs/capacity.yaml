@@ -1,0 +1,76 @@
+# Capacity study (Methods, "Additional experiments"): 480 runs.
+# Hopf, Lorenz and the random network at widths 16 to 256 with vanilla, the weak inward-growth penalty (lcol),
+# the plain inward hinge (l1) and bounded drift (l3a); multi-step training without derivative supervision.
+# Run with:  python scripts/run_grid.py --config configs/capacity.yaml --only netsize
+device: auto
+data:
+  n_train: 200
+  n_val: 50
+  n_interp: 50
+  n_extrap: 50
+train:
+  max_steps: 1500
+  batch_size: 64
+  lr: 0.001
+  lambda_max: 1.0
+  warmup_frac: 0.3
+  penalty_batch: 256
+  grad_clip: 1.0
+  nan_patience: 20
+  window: 15
+  rng_streams: separate
+teacher_mode: none
+models:
+  unc:
+    hidden: 64
+    depth: 2
+    activation: tanh
+  lcol:
+    hidden: 64
+    depth: 2
+    activation: tanh
+  l1:
+    hidden: 64
+    depth: 2
+    activation: tanh
+  l3a:
+    hidden: 64
+    depth: 2
+    activation: tanh
+grid:
+  systems:
+  - S3
+  models:
+  - unc
+  seeds:
+  - 0
+extras:
+  netsize:
+    systems:
+    - S3
+    - S5
+    - S7
+    models:
+    - unc
+    - lcol
+    - l1
+    - l3a
+    hiddens:
+    - 16
+    - 32
+    - 48
+    - 64
+    - 96
+    - 128
+    - 192
+    - 256
+    seeds:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+system_overrides:
+  S7:
+    train:
+      max_steps: 2000

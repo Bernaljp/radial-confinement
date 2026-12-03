@@ -1,0 +1,270 @@
+# Penalty-weight and constant-sensitivity sweeps (Methods, "Additional experiments"): 760 runs.
+# Run with:  python scripts/run_grid.py --config configs/sweeps.yaml --only sweeps
+# The vanilla reference of each cell is the matching factorial run (same seed, initialization and minibatches).
+device: auto
+data:
+  n_train: 200
+  n_val: 50
+  n_interp: 50
+  n_extrap: 50
+train:
+  max_steps: 1500
+  batch_size: 64
+  lr: 0.001
+  lambda_max: 1.0
+  warmup_frac: 0.3
+  penalty_batch: 256
+  grad_clip: 1.0
+  nan_patience: 20
+  window: 15
+  rng_streams: separate
+teacher_mode: none
+teacher_weight: 1.0
+teacher_noise: 0.25
+models:
+  unc:
+    hidden: 64
+    depth: 2
+    activation: tanh
+  l1:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    alpha: 0.1
+    beta: 0.0
+  l2:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rot_hidden: 64
+    alpha: 0.1
+  lcol:
+    hidden: 64
+    depth: 2
+    activation: tanh
+  l3a:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    b_init: 2.0
+  l3b:
+    hidden: 64
+    depth: 2
+    activation: relu
+    L: 0.6
+  rdo:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: oracle
+    rd_where: frozen
+    rd_normalize: false
+  rdo_sh:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: oracle
+    rd_where: shell
+    rd_normalize: false
+  rdo_shn:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: oracle
+    rd_where: shell
+    rd_normalize: true
+  rdf:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: data
+    rd_where: shell
+    rd_normalize: true
+    rd_c_frac: 0.1
+    rd_kappa: 1.5
+  rdf_lc:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: data
+    rd_where: shell
+    rd_normalize: true
+    rd_c_frac: 0.1
+    rd_kappa: 1.5
+    rd_learn_center: true
+    rd_w_center: 0.05
+  rdf_c003_k10:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: data
+    rd_where: shell
+    rd_normalize: true
+    rd_c_frac: 0.03
+    rd_kappa: 1.0
+  rdf_c003_k15:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: data
+    rd_where: shell
+    rd_normalize: true
+    rd_c_frac: 0.03
+    rd_kappa: 1.5
+  rdf_c003_k20:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: data
+    rd_where: shell
+    rd_normalize: true
+    rd_c_frac: 0.03
+    rd_kappa: 2.0
+  rdf_c010_k10:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: data
+    rd_where: shell
+    rd_normalize: true
+    rd_c_frac: 0.1
+    rd_kappa: 1.0
+  rdf_c010_k15:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: data
+    rd_where: shell
+    rd_normalize: true
+    rd_c_frac: 0.1
+    rd_kappa: 1.5
+  rdf_c010_k20:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: data
+    rd_where: shell
+    rd_normalize: true
+    rd_c_frac: 0.1
+    rd_kappa: 2.0
+  rdf_c030_k10:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: data
+    rd_where: shell
+    rd_normalize: true
+    rd_c_frac: 0.3
+    rd_kappa: 1.0
+  rdf_c030_k15:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: data
+    rd_where: shell
+    rd_normalize: true
+    rd_c_frac: 0.3
+    rd_kappa: 1.5
+  rdf_c030_k20:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: data
+    rd_where: shell
+    rd_normalize: true
+    rd_c_frac: 0.3
+    rd_kappa: 2.0
+grid:
+  systems:
+  - S3
+  models:
+  - unc
+  seeds:
+  - 0
+system_overrides:
+  S5:
+    train:
+      max_steps: 2500
+    models:
+      rdo:
+        activation: relu
+      rdo_sh:
+        activation: relu
+      rdo_shn:
+        activation: relu
+      rdf:
+        activation: relu
+      rdf_lc:
+        activation: relu
+      rdf_c003_k10:
+        activation: relu
+      rdf_c003_k15:
+        activation: relu
+      rdf_c003_k20:
+        activation: relu
+      rdf_c010_k10:
+        activation: relu
+      rdf_c010_k15:
+        activation: relu
+      rdf_c010_k20:
+        activation: relu
+      rdf_c030_k10:
+        activation: relu
+      rdf_c030_k15:
+        activation: relu
+      rdf_c030_k20:
+        activation: relu
+sweeps:
+- name: rd_lambda
+  systems:
+  - S2
+  - S3
+  - S5
+  - S7
+  models:
+  - rdo_sh
+  - rdo_shn
+  - rdf
+  skip:
+  - S2:rdo_sh
+  - S2:rdo_shn
+  regimes: &id001
+  - name: ss_cleanT
+    window: 2
+    teacher_mode: clean
+  - name: ms_noT
+    window: 15
+    teacher_mode: none
+  hiddens:
+  - 256
+  lambdas:
+  - 0.01
+  - 0.1
+  - 1.0
+  - 10.0
+  seeds: &id002
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+- name: rd_sens
+  systems:
+  - S2
+  - S3
+  - S5
+  - S7
+  models:
+  - rdf_c003_k10
+  - rdf_c003_k15
+  - rdf_c003_k20
+  - rdf_c010_k10
+  - rdf_c010_k15
+  - rdf_c010_k20
+  - rdf_c030_k10
+  - rdf_c030_k15
+  - rdf_c030_k20
+  regimes: *id001
+  hiddens:
+  - 256
+  seeds: *id002

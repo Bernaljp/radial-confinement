@@ -1,0 +1,188 @@
+# Factorial study (Methods, "Learning benchmark" and "Training protocol and pairing"): 1,980 runs.
+# Four systems (S2 Van der Pol, S3 Hopf, S5 Lorenz, S7 random network) x nine models x six training regimes
+# (single-step or multi-step window; no, clean or noisy derivative supervision) x widths 64 and 256 x five
+# seeds. The analytic RD variants (rdo, rdo_sh, rdo_shn) are skipped for Van der Pol, which has no
+# certificate. Run with:  python scripts/run_grid.py --config configs/factorial.yaml --only factorial
+# train.rng_streams = separate: minibatches and penalty samples come from their own generators, so the
+# initialization and minibatch order are matched across models (each run logs mb_hash and init_hash).
+device: auto
+data:
+  n_train: 200
+  n_val: 50
+  n_interp: 50
+  n_extrap: 50
+train:
+  max_steps: 1500
+  batch_size: 64
+  lr: 0.001
+  lambda_max: 1.0
+  warmup_frac: 0.3
+  penalty_batch: 256
+  grad_clip: 1.0
+  nan_patience: 20
+  window: 15
+  rng_streams: separate
+teacher_mode: none
+teacher_weight: 1.0
+teacher_noise: 0.25
+models:
+  unc:
+    hidden: 64
+    depth: 2
+    activation: tanh
+  l1:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    alpha: 0.1
+    beta: 0.0
+  l2:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rot_hidden: 64
+    alpha: 0.1
+  lcol:
+    hidden: 64
+    depth: 2
+    activation: tanh
+  l3a:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    b_init: 2.0
+  l3b:
+    hidden: 64
+    depth: 2
+    activation: relu
+    L: 0.6
+    exact_sn: true      # exact spectral normalization (SVD) of every hidden layer
+  rdo:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: oracle
+    rd_where: frozen
+    rd_normalize: false
+  rdo_sh:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: oracle
+    rd_where: shell
+    rd_normalize: false
+  rdo_shn:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: oracle
+    rd_where: shell
+    rd_normalize: true
+  rdf:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: data
+    rd_where: shell
+    rd_normalize: true
+    rd_c_frac: 0.1
+    rd_kappa: 1.5
+  rdf_lc:
+    hidden: 64
+    depth: 2
+    activation: tanh
+    rd_constants: data
+    rd_where: shell
+    rd_normalize: true
+    rd_c_frac: 0.1
+    rd_kappa: 1.5
+    rd_learn_center: true
+    rd_w_center: 0.05
+grid:
+  systems:
+  - S3
+  models:
+  - unc
+  seeds:
+  - 0
+factorial:
+  systems:
+  - S2
+  - S3
+  - S5
+  - S7
+  models:
+  - unc
+  - l1
+  - lcol
+  - l3a
+  - l3b
+  - rdo
+  - rdo_sh
+  - rdo_shn
+  - rdf
+  hiddens:
+  - 64
+  - 256
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  teacher_weight: 1.0
+  teacher_noise: 0.25
+  regimes:
+  - name: ss_noT
+    window: 2
+    teacher_mode: none
+  - name: ss_cleanT
+    window: 2
+    teacher_mode: clean
+  - name: ss_noisyT
+    window: 2
+    teacher_mode: noisy
+  - name: ms_noT
+    window: 15
+    teacher_mode: none
+  - name: ms_cleanT
+    window: 15
+    teacher_mode: clean
+  - name: ms_noisyT
+    window: 15
+    teacher_mode: noisy
+  skip:
+  - S2:rdo
+  - S2:rdo_sh
+  - S2:rdo_shn
+system_overrides:
+  S5:
+    train:
+      max_steps: 2500
+    models:
+      unc:
+        activation: relu
+      l1:
+        activation: relu
+        alpha: 0.02
+      l2:
+        activation: relu
+        alpha: 0.02
+      lcol:
+        activation: relu
+      l3a:
+        activation: relu
+        b_init: 30.0
+      l3b:
+        activation: relu
+        L: 8.0
+      rdo:
+        activation: relu
+      rdo_sh:
+        activation: relu
+      rdo_shn:
+        activation: relu
+      rdf:
+        activation: relu
+      rdf_lc:
+        activation: relu
