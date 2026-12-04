@@ -6,9 +6,9 @@ implementation term by term.
 import torch
 import torch.nn.functional as F
 
-from nbex.models import build_model
-from nbex.models.soft_penalties import SoftPenaltyField
-from nbex.losses import sample_shell
+from radconf.models import build_model
+from radconf.models.soft_penalties import SoftPenaltyField
+from radconf.losses import sample_shell
 
 
 def test_inward_matches_radial_loss_at_matched_strength():

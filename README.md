@@ -1,19 +1,19 @@
 # radial-confinement
 
 Code for "A Unifying Radial Confinement Principle for Learning Nonlinear Dynamics": the Python package
-`nbex`, which trains neural ordinary differential equations with and without radial-dominance penalties and
+`radconf`, which trains neural ordinary differential equations with and without radial-dominance penalties and
 evaluates them, the configuration of every training campaign in the paper, and the scripts that rebuild every
 figure and table from the per-run records.
 
 ## Contents
 
 ```
-src/nbex/            the package: systems and reference data, vector-field models, penalties, training, metrics
+src/radconf/         the package: systems and reference data, vector-field models, penalties, training, metrics
 tests/               pytest suite
 configs/             one YAML file per campaign of the paper (factorial, sweeps, capacity, ablation6)
 scripts/             run_one.py (one training run), run_grid.py (a whole campaign, one process per run)
 reproducibility/     verify_run.py, export_records.py, and the figure and table scripts (see below)
-notebooks/           a worked example: the factorial results for one system, and nbex on a new system
+notebooks/           a worked example: the factorial results for one system, and radconf on a new system
 ```
 
 ## Installation
@@ -43,7 +43,7 @@ matplotlib 3.11.1. No GPU is needed: every run in the paper used the CPU, one th
 | | | | `l3b` | Lipschitz contraction |
 | | | | `sabl_*` | six-term penalty and its leave-one-out variants (ablation) |
 
-Training data are not downloaded: `nbex.systems` integrates every system from its known field with seeded
+Training data are not downloaded: `radconf.systems` integrates every system from its known field with seeded
 initial states, so each run regenerates its own data.
 
 ## One run
@@ -66,7 +66,7 @@ through all 540 factorial runs of the Hopf normal form (paired comparisons with 
 from the data, the dynamics, the limit cycle and the certificates), then shows how to add a new system to the
 package, train vanilla and RD data-derived models on it, and use the penalty in your own PyTorch training loop.
 To run it, add Jupyter to the environment (`uv pip install --python .venv/bin/python jupyter`) and set
-`NBEX_RECORDS` (below).
+`RADCONF_RECORDS` (below).
 
 ## The four campaigns
 
@@ -84,14 +84,15 @@ stopped.
 
 ## Per-run records and exact reproduction
 
-The records of all 3,640 runs (`metrics.json` and `rollouts.npz` per run, 2.7 GB) are deposited at
-ZENODO_DOI_PLACEHOLDER. Unpack them anywhere and point the environment variable `NBEX_RECORDS` to the folder
-that holds `factorial/`, `sweeps/`, `capacity/` and `ablation6/` (one subfolder per run).
+Each run writes its record (`metrics.json` and `rollouts.npz`; 2.7 GB for all 3,640 runs) to its own folder, so
+the four campaign commands above produce the records of the paper under `results/`. Point the environment
+variable `RADCONF_RECORDS` to the folder that holds `factorial/`, `sweeps/`, `capacity/` and `ablation6/` (one
+subfolder per run); the notebook reads the records from there (its part A needs only `factorial/`).
 
-Training is deterministic. Any single run can be retrained and compared with its record:
+Training is deterministic. Any single run can be retrained and compared with an existing record:
 
 ```bash
-export NBEX_RECORDS=/path/to/records
+export RADCONF_RECORDS=results
 .venv/bin/python reproducibility/verify_run.py factorial S3__rdf__ss_cleanT__h64__seed0
 ```
 

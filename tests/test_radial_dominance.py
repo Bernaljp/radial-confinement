@@ -2,10 +2,10 @@
 import numpy as np
 import torch
 
-from nbex.losses import sample_shell
-from nbex.models import build_model
-from nbex.radial_dominance import oracle_constants, data_constants, residual_torch
-from nbex.systems import get_system, generate_data
+from radconf.losses import sample_shell
+from radconf.models import build_model
+from radconf.radial_dominance import oracle_constants, data_constants, residual_torch
+from radconf.systems import get_system, generate_data
 
 
 def test_oracle_constants_hold_for_true_systems():

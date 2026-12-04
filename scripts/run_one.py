@@ -11,7 +11,7 @@ import yaml
 import torch as _torch
 _torch.set_num_threads(1)  # one thread per process; parallelism is across processes
 
-from nbex.train import train_one_run
+from radconf.train import train_one_run
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_CFG = os.path.join(HERE, "..", "configs", "experiment.yaml")

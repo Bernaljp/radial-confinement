@@ -6,7 +6,7 @@
 CAMPAIGN is factorial | sweeps | capacity | ablation6 and NAME a run name such as
 S3__l1__ss_noT__h64__seed0 (the folder name of its record). The run is rebuilt with scripts/run_grid.py's own job
 list, trained on the CPU with one thread (as every campaign was), and its metrics.json and rollouts.npz are compared
-with its record: RECORDS/CAMPAIGN/NAME, where RECORDS is --records or the environment variable NBEX_RECORDS (the
+with its record: RECORDS/CAMPAIGN/NAME, where RECORDS is --records or the environment variable RADCONF_RECORDS (the
 folder of the unpacked data deposit that holds factorial/, sweeps/, capacity/ and ablation6/), or the folder given by
 --reference.
 
@@ -57,8 +57,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("campaign", choices=sorted(CAMPAIGNS))
     ap.add_argument("name")
-    ap.add_argument("--records", default=os.environ.get("NBEX_RECORDS"),
-                    help="folder with one subfolder per campaign (default: $NBEX_RECORDS)")
+    ap.add_argument("--records", default=os.environ.get("RADCONF_RECORDS"),
+                    help="folder with one subfolder per campaign (default: $RADCONF_RECORDS)")
     ap.add_argument("--reference", default=None, help="the record folder itself (metrics.json, rollouts.npz)")
     ap.add_argument("--ignore", nargs="*", default=[], help="extra metric keys to leave out of the comparison")
     ap.add_argument("--keep", default=None, help="write the new run here instead of a temporary folder")
@@ -76,7 +76,7 @@ def main():
     elif args.records:
         ref = os.path.join(args.records, args.campaign, args.name)
     else:
-        sys.exit("give --records DIR (or set NBEX_RECORDS) or --reference DIR")
+        sys.exit("give --records DIR (or set RADCONF_RECORDS) or --reference DIR")
     if not os.path.isfile(os.path.join(ref, "metrics.json")):
         sys.exit(f"no record at {ref}")
 

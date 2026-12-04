@@ -1,5 +1,5 @@
 import torch
-from nbex.models.mlp import SpectralNormMLP, SmoothScalarNet
+from radconf.models.mlp import SpectralNormMLP, SmoothScalarNet
 
 
 def _lip_estimate(net, n, trials=4000, eps=0.02):

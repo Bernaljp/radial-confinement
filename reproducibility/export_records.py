@@ -8,7 +8,7 @@ each with one folder per run (metrics.json, rollouts.npz), as written by scripts
 
 --tables  writes one CSV per campaign, one row per run: the run's identity, its configuration and every scalar metric
           (list-valued metrics are split into _0, _1, ...).
---deposit writes DIR/records/<campaign>/<run>/ with the run's two files (DIR/records is what NBEX_RECORDS points to),
+--deposit writes DIR/records/<campaign>/<run>/ with the run's two files (DIR/records is what RADCONF_RECORDS points to),
           one tar archive per campaign and SHA256SUMS,
           ready to upload. With --rd-where-alias OLD, a penalty placement rd_where named OLD (an earlier name of
           "frozen") is written as "frozen" in the tables and the deposited metrics.json. Nothing else is changed:

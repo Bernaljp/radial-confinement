@@ -13,4 +13,4 @@ PYTHON=${PYTHON:-python3.12}
 "$UV" pip install --python "$VENV/bin/python" -r requirements-lock.txt \
     --extra-index-url https://download.pytorch.org/whl/cu121 --index-strategy unsafe-best-match
 "$UV" pip install --python "$VENV/bin/python" --no-deps -e .
-"$VENV/bin/python" -c "import torch, nbex; print('torch', torch.__version__, '| cuda available:', torch.cuda.is_available())"
+"$VENV/bin/python" -c "import torch, radconf; print('torch', torch.__version__, '| cuda available:', torch.cuda.is_available())"

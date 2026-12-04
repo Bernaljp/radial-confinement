@@ -1,6 +1,6 @@
 import numpy as np
 import torch
-from nbex.integrators import integrate
+from radconf.integrators import integrate
 
 
 class _Decay:

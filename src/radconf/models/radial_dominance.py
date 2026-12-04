@@ -4,7 +4,7 @@
     residual = (x - c)^T f(x) - (-C ||x - c||^q + D ||x - c||^p + E)   [optionally rate-normalised]
 
 The constants (c, C, D, E, p, q, R0) are injected by the trainer, either from the true
-system (``oracle``) or from the training data (``data``); see nbex/radial_dominance.py.
+system (``oracle``) or from the training data (``data``); see radconf/radial_dominance.py.
 The field itself is identical to the unconstrained baseline, so any difference in the
 results is due to the penalty alone.
 
