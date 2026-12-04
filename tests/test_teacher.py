@@ -2,9 +2,9 @@
 import numpy as np
 import torch
 
-from nbex.train import teacher_loss_term
-from nbex.models import build_model
-from nbex.systems import get_system
+from radconf.train import teacher_loss_term
+from radconf.models import build_model
+from radconf.systems import get_system
 
 
 def _states(system, k=256):

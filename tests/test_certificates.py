@@ -1,6 +1,6 @@
 import torch
-from nbex.models import build_model
-from nbex.losses import sample_shell
+from radconf.models import build_model
+from radconf.losses import sample_shell
 
 
 def _check_inward(model_id):

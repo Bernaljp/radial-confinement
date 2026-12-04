@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "nbex"
+name = "radconf"
 version = "0.1.0"
-description = "Neural ODE boundedness experiments"
+description = "Radial confinement for neural ODEs: data, models, penalties, training and metrics"
 requires-python = ">=3.10"
 dependencies = [
     "numpy",

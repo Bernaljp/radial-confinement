@@ -18,7 +18,7 @@ import numpy as np
 
 
 def _cache_dir():
-    d = os.path.join(tempfile.gettempdir(), "nbex_cache")
+    d = os.path.join(tempfile.gettempdir(), "radconf_cache")
     os.makedirs(d, exist_ok=True)
     return d
 

@@ -1,5 +1,5 @@
 import torch
-from nbex.losses import radial_loss, sample_shell
+from radconf.losses import radial_loss, sample_shell
 
 
 def test_sample_shell_radii():

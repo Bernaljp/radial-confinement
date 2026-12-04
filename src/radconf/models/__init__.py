@@ -114,7 +114,7 @@ def build_model(model_id: str, n: int, mcfg: dict | None = None):
                               learn_metric=mcfg.get("learn_metric", True))
     elif model_id.startswith("rd"):
         # Radial-dominance penalty (the theorem's inequality). Constants are injected by
-        # the trainer into mcfg["rd_K"] (oracle or data-driven); see nbex/radial_dominance.py.
+        # the trainer into mcfg["rd_K"] (oracle or data-driven); see radconf/radial_dominance.py.
         K = mcfg.get("rd_K") or {}
         m = RadialDominanceField(
             n, hidden, depth, act, x0=K.get("x0"), C=K.get("C", 0.1), D=K.get("D", 0.0),

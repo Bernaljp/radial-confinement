@@ -1,5 +1,5 @@
 import numpy as np
-from nbex.systems import get_system, integrate_truth
+from radconf.systems import get_system, integrate_truth
 
 
 def test_ground_truth_bounded():
