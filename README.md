@@ -5,6 +5,11 @@ Code for "A Unifying Radial Confinement Principle for Learning Nonlinear Dynamic
 evaluates them, the configuration of every training campaign in the paper, and the scripts that rebuild every
 figure and table from the per-run records.
 
+**Start with the notebook**
+[`notebooks/factorial_results_and_tutorial.ipynb`](notebooks/factorial_results_and_tutorial.ipynb). It is stored
+with its outputs, so it can be read on GitHub without running anything. It walks through the 540 factorial runs of
+the Hopf normal form and then shows how to use `radconf` on a system of your own.
+
 ## Contents
 
 ```
@@ -27,6 +32,15 @@ Python 3.12 and [uv](https://docs.astral.sh/uv/):
 
 The lock file pins PyTorch 2.5.1 (CUDA 12.1 build), torchdiffeq 0.2.5, NumPy 2.5.1, SciPy 1.18.0, pandas 3.0.3 and
 matplotlib 3.11.1. No GPU is needed: every run in the paper used the CPU, one thread per run.
+
+## Worked example
+
+`notebooks/factorial_results_and_tutorial.ipynb` (stored with its outputs, so it can be read on GitHub) walks
+through all 540 factorial runs of the Hopf normal form (paired comparisons with vanilla, the learned fields far
+from the data, the dynamics, the limit cycle and the certificates), then shows how to add a new system to the
+package, train vanilla and RD data-derived models on it, and use the penalty in your own PyTorch training loop.
+To run it, add Jupyter to the environment (`uv pip install --python .venv/bin/python jupyter`) and set
+`RADCONF_RECORDS` (below).
 
 ## Systems and models
 
@@ -58,15 +72,6 @@ trains RD data-derived on the Hopf normal form (single-step training with clean 
 the factorial run `S3__rdf__ss_cleanT__h64__seed0`, and writes `results/demo/metrics.json` (every metric of
 the paper for this run) and `results/demo/rollouts.npz` (the stored trajectories and field samples the figures
 use). `scripts/run_grid.py --dry-run` prints the size of a campaign and the arguments of its first 20 runs.
-
-## Worked example
-
-`notebooks/factorial_results_and_tutorial.ipynb` (stored with its outputs, so it can be read on GitHub) walks
-through all 540 factorial runs of the Hopf normal form (paired comparisons with vanilla, the learned fields far
-from the data, the dynamics, the limit cycle and the certificates), then shows how to add a new system to the
-package, train vanilla and RD data-derived models on it, and use the penalty in your own PyTorch training loop.
-To run it, add Jupyter to the environment (`uv pip install --python .venv/bin/python jupyter`) and set
-`RADCONF_RECORDS` (below).
 
 ## The four campaigns
 
